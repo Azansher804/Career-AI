@@ -1,0 +1,15 @@
+# requirements.txt - CareerAI Project Dependencies
+# Purpose: List of required Python packages for the project
+# Concepts: Package management, pip install
+
+# Core dependencies
+streamlit >= 1.28.0
+
+# Standard library (no install needed)
+# - sqlite3 (built-in Python 3.x)
+# - hashlib (built-in Python 3.x)
+# - os (built-in Python 3.x)
+
+# For development and testing
+# pytest >= 7.0.0  (optional, for testing)
+# pywin32 >= 300 (optional, for Windows-specific features)
