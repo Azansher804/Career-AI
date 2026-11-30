@@ -26,9 +26,12 @@ except Exception:
 ui.load_custom_css()
 ui.init_session_state()
 
-# If already authenticated, redirect to dashboard
+# If already authenticated
 if st.session_state.get("logged_in") and st.session_state.get("username"):
-    st.switch_page("pages/dashboard.py")
+    st.info("You are currently signed in.")
+    if st.button("Go to Dashboard", type="primary"):
+        st.rerun()
+    st.stop()
 
 # Top Branding Navbar (Visitor Mode)
 ui.render_navbar()

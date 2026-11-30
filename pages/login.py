@@ -30,9 +30,12 @@ ui.init_session_state()
 # Top Navbar
 ui.render_navbar()
 
-# If already authenticated, redirect to dashboard
+# If already authenticated
 if st.session_state.get("logged_in") and st.session_state.get("username"):
-    st.switch_page("pages/dashboard.py")
+    st.info("You are already signed in.")
+    if st.button("Go to Dashboard", type="primary"):
+        st.rerun()
+    st.stop()
 
 # Return to Welcome Page Row
 st.markdown('<div style="margin-bottom: 1.25rem;">', unsafe_allow_html=True)
@@ -89,7 +92,7 @@ with form_col2:
                     st.session_state.user_id = user_id
                     st.session_state.username = clean_username
                     st.toast(f"Welcome back, {clean_username}!", icon="🎉")
-                    st.switch_page("pages/dashboard.py")
+                    st.rerun()
                 else:
                     st.error("Incorrect username or password. Please verify your credentials and try again.")
 

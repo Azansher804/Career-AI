@@ -45,7 +45,10 @@ def init_session_state():
 def require_auth():
     """Ensure student is authenticated; redirect to welcome page if not."""
     if not st.session_state.get("logged_in") or not st.session_state.get("username"):
-        st.switch_page("pages/welcome.py")
+        st.session_state.logged_in = False
+        st.session_state.user_id = None
+        st.session_state.username = None
+        st.rerun()
         st.stop()
 
 

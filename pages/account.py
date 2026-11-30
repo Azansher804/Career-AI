@@ -78,7 +78,7 @@ with col2:
         st.session_state.recommendations = []
         st.session_state.feedback = ""
         st.toast("Signed out successfully.")
-        st.switch_page("pages/welcome.py")
+        st.rerun()
 
 # Footer
 ui.render_footer()

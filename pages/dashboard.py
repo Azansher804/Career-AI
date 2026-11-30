@@ -219,7 +219,7 @@ Database Status: <strong style="color: #059669;">SQLite Connected</strong>
             st.session_state.analysis = None
             st.session_state.recommendations = []
             st.session_state.feedback = ""
-            st.switch_page("pages/welcome.py")
+            st.rerun()
 
 # Footer
 ui.render_footer()
