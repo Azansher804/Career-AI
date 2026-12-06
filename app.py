@@ -12,6 +12,7 @@ if PROJECT_ROOT not in sys.path:
 
 import database
 from modules import ui
+from modules import chat_widget
 
 # Configure global page appearance
 st.set_page_config(
@@ -89,6 +90,9 @@ f"""<div class="sidebar-user-card">
         st.Page("pages/account.py", title="Account Profile", icon="👤"),
     ]
     pg = st.navigation(authenticated_pages, position="sidebar")
+
+# Render floating Groq AI assistant chat bubble across all pages
+chat_widget.render_floating_chat()
 
 # Execute active page
 pg.run()

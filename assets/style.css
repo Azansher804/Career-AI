@@ -613,3 +613,375 @@ button[kind="secondary"]:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   11. Floating Groq AI Chat Assistant Bubble & Compact Window
+   -------------------------------------------------------------------------- */
+.st-key-careerai_chat_dock {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  z-index: 999999 !important;
+  width: auto !important;
+  max-width: calc(100vw - 24px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+.st-key-careerai_chat_dock > div {
+  gap: 0 !important;
+  align-items: flex-end !important;
+}
+
+/* Floating Circular Bubble (FAB) */
+.st-key-careerai_chat_fab {
+  width: auto !important;
+  pointer-events: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.st-key-careerai_chat_fab div.stButton > button,
+.st-key-careerai_chat_fab button[kind="secondary"],
+.st-key-careerai_chat_fab button[kind="primary"] {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.92) !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 10px 26px rgba(5, 150, 105, 0.34), 0 3px 8px rgba(15, 23, 42, 0.14) !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.22s ease !important;
+}
+
+.st-key-careerai_chat_fab div.stButton > button:hover,
+.st-key-careerai_chat_fab button[kind="secondary"]:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) scale(1.05) !important;
+  box-shadow: 0 14px 32px rgba(5, 150, 105, 0.42), 0 4px 10px rgba(15, 23, 42, 0.16) !important;
+}
+
+.st-key-careerai_chat_fab div.stButton > button:active {
+  transform: scale(0.95) !important;
+}
+
+.st-key-careerai_chat_fab div.stButton > button *,
+.st-key-careerai_chat_fab div.stButton > button span,
+.st-key-careerai_chat_fab div.stButton > button p,
+.st-key-careerai_chat_fab div.stButton > button svg,
+.st-key-careerai_chat_fab [data-testid="stIconMaterial"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  font-size: 1.5rem !important;
+  margin: 0 !important;
+}
+
+/* Compact Chat Window (Closed by default, smooth open/close transition) */
+.st-key-careerai_chat_window {
+  width: 375px !important;
+  max-width: calc(100vw - 32px) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-radius: 18px !important;
+  border: 0 solid transparent !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(16px) scale(0.95) !important;
+  transform-origin: bottom right !important;
+  max-height: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  transition:
+    opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    margin-bottom 0.24s ease,
+    visibility 0.24s ease !important;
+}
+
+.st-key-careerai_chat_window:has(.careerai-chat-state-open) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+  max-height: 540px !important;
+  margin-bottom: 12px !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(5, 150, 105, 0.14) !important;
+}
+
+.st-key-careerai_chat_window > div {
+  gap: 0 !important;
+}
+
+/* Emerald Header Bar */
+.st-key-careerai_chat_header {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  padding: 0.85rem 0.95rem 0.92rem 0.95rem !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.st-key-careerai_chat_header [data-testid="stHorizontalBlock"] {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+}
+
+.careerai-header-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  padding-bottom: 2px;
+}
+
+.careerai-header-title {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: -0.01em;
+}
+
+.careerai-header-subtitle {
+  color: rgba(236, 253, 245, 0.9) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.st-key-careerai_chat_header div.stButton > button,
+.st-key-careerai_chat_header button[kind="secondary"] {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-left: auto !important;
+}
+
+.st-key-careerai_chat_header div.stButton > button:hover,
+.st-key-careerai_chat_header button[kind="secondary"]:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.st-key-careerai_chat_header div.stButton > button *,
+.st-key-careerai_chat_header div.stButton > button span,
+.st-key-careerai_chat_header div.stButton > button p,
+.st-key-careerai_chat_header div.stButton > button svg,
+.st-key-careerai_chat_header [data-testid="stIconMaterial"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  font-size: 1.05rem !important;
+  margin: 0 !important;
+}
+
+/* Scrollable Message Container */
+.st-key-careerai_chat_messages {
+  background: #FFFFFF !important;
+  padding: 0.75rem 0.85rem 0.5rem 0.85rem !important;
+  margin: 0 !important;
+}
+
+.careerai-msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.careerai-msg-row {
+  display: flex;
+  width: 100%;
+}
+
+.careerai-msg-user {
+  justify-content: flex-end;
+}
+
+.careerai-msg-assistant {
+  justify-content: flex-start;
+}
+
+.careerai-bubble {
+  max-width: 85%;
+  padding: 0.58rem 0.82rem;
+  font-size: 0.855rem;
+  line-height: 1.48;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.careerai-bubble-user {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF !important;
+  border-radius: 14px 14px 4px 14px;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+}
+
+.careerai-bubble-assistant {
+  background: #F8FAFC;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px 14px 14px 4px;
+}
+
+.careerai-bubble-error {
+  background: #FEF2F2;
+  color: #991B1B !important;
+  border: 1px solid #FECACA;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 0.82rem;
+}
+
+/* Animated Typing Indicator */
+.careerai-typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.65rem 0.9rem;
+}
+
+.careerai-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #059669;
+  display: inline-block;
+  animation: careeraiTypingDot 1.2s infinite ease-in-out;
+}
+
+.careerai-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.careerai-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes careeraiTypingDot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Chat Input Form Bar */
+.st-key-careerai_chat_form {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
+  padding: 0.55rem 0.75rem 0.65rem 0.75rem !important;
+  margin: 0 !important;
+}
+
+.st-key-careerai_chat_form [data-testid="stForm"] {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.st-key-careerai_chat_form [data-testid="stHorizontalBlock"] {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+}
+
+.st-key-careerai_chat_form .stTextInput > div > div > input {
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.86rem !important;
+  border-radius: 10px !important;
+  min-height: 38px !important;
+  background: #F8FAFC !important;
+}
+
+.st-key-careerai_chat_form .stTextInput > div > div > input:focus {
+  background: #FFFFFF !important;
+}
+
+.st-key-careerai_chat_form button,
+.st-key-careerai_chat_form button[kind="primary"],
+.st-key-careerai_chat_form button[kind="secondaryFormSubmit"],
+.st-key-careerai_chat_form button[kind="primaryFormSubmit"] {
+  padding: 0.45rem 0.85rem !important;
+  min-height: 38px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  background: #059669 !important;
+  border: 1px solid #059669 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.2) !important;
+}
+
+.st-key-careerai_chat_form button *,
+.st-key-careerai_chat_form button p,
+.st-key-careerai_chat_form button span {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.st-key-careerai_chat_form button:hover {
+  background: #047857 !important;
+  border-color: #047857 !important;
+  color: #FFFFFF !important;
+}
+
+/* Mobile Responsive Chat Window */
+@media (max-width: 640px) {
+  .st-key-careerai_chat_dock {
+    right: 14px !important;
+    bottom: 14px !important;
+    max-width: calc(100vw - 28px) !important;
+  }
+  .st-key-careerai_chat_window {
+    width: calc(100vw - 28px) !important;
+  }
+  .st-key-careerai_chat_window:has(.careerai-chat-state-open) {
+    max-height: calc(100vh - 90px) !important;
+  }
+  .st-key-careerai_chat_messages {
+    max-height: calc(100vh - 250px) !important;
+  }
+  .st-key-careerai_chat_fab div.stButton > button,
+  .st-key-careerai_chat_fab button[kind="secondary"] {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+  }
+}

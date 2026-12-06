@@ -4,6 +4,8 @@
 
 # Core dependencies
 streamlit >= 1.28.0
+requests >= 2.31.0
+python-dotenv >= 1.0.0
 
 # Standard library (no install needed)
 # - sqlite3 (built-in Python 3.x)

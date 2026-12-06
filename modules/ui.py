@@ -36,6 +36,7 @@ def init_session_state():
         "recommendations": [],
         "feedback": "",
         "reassessment_reason": None,
+        "groq_chat_open": False,
     }
     for key, value in defaults.items():
         if key not in st.session_state:
