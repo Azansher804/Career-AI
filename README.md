@@ -93,6 +93,7 @@ CareerAI/
    ```
    pip install -r requirements.txt
    ```
+   Then run $env:GROQ_API_KEY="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" in the terminal to get api key
 
 5. **Run the application**:
    ```
